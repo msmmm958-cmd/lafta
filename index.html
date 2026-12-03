@@ -115,16 +115,18 @@ src="https://www.facebook.com/tr?id=4781453338849558&ev=PageView&noscript=1"
 
 <script>
   // غيّر الرقم لرقمك بصيغة دولية بدون + أو أصفار (مثال السعودية: 9665XXXXXXXX)
-  var WHATSAPP = "966564508301";
+    var WHATSAPP = "966564508301";
   document.getElementById("f").addEventListener("submit", function(e){
     e.preventDefault();
     var d = new FormData(e.target);
     var msg = "طلب فيديو هدية من لفتة\n" +
-      "المُهدى إليه: " + d.get("to") + "\n" +
-      "المناسبة: " + d.get("occ") + "\n" +
-      "الأسلوب: " + d.get("tone") + "\n" +
-      "القصة: " + d.get("story");
+    "المهدى إليه: " + d.get("to") + "\n" +
+    "المناسبة: " + d.get("occ") + "\n" +
+    "الأسلوب: " + d.get("tone") + "\n" +
+    "القصة: " + d.get("story");
+    if(typeof fbq !== 'undefined'){ fbq('track', 'Lead'); }
     window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+  
   });
 </script>
 </body>
